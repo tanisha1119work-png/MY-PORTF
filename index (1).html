@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>rossett.xo — Beauty Edit</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root{
+    --bg: #0d0b0a;
+    --bg-alt: #141210;
+    --surface: #1c1815;
+    --line: #322b23;
+    --ink: #f2ebe1;
+    --ink-muted: #a89d8e;
+    --ink-faint: #6f6559;
+    --gold: #c9a26d;
+    --gold-dim: rgba(201,162,109,.16);
+    --clay: #a8674a;
+    --sage: #6f7a5e;
+
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --gutter: clamp(20px, 5vw, 64px);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  img{ max-width:100%; display:block; }
+
+  ::selection{ background:var(--gold-dim); color:var(--gold); }
+
+  :focus-visible{
+    outline:1.5px solid var(--gold);
+    outline-offset:4px;
+  }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding-inline:var(--gutter);
+  }
+
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:500;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px;
+    height:1px;
+    background:var(--gold);
+    display:inline-block;
+  }
+
+  /* ---------- xo mark ---------- */
+  .xo-mark{
+    display:inline-flex;
+    align-items:center;
+    gap:3px;
+    color:var(--gold);
+  }
+  .xo-mark svg{ display:block; }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(13,11,10,.72);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-block:18px;
+  }
+  .logo{
+    font-family:var(--serif);
+    font-size:19px;
+    letter-spacing:.02em;
+    font-weight:450;
+  }
+  .logo em{
+    font-style:italic;
+    color:var(--gold);
+  }
+  nav.links{
+    display:flex;
+    gap:clamp(18px, 3vw, 40px);
+    font-size:13px;
+    letter-spacing:.03em;
+  }
+  nav.links a{
+    position:relative;
+    color:var(--ink-muted);
+    padding-bottom:4px;
+    transition:color .25s ease;
+  }
+  nav.links a::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:0;
+    width:0%;
+    height:1px;
+    background:var(--gold);
+    transition:width .3s ease;
+  }
+  nav.links a:hover{ color:var(--ink); }
+  nav.links a:hover::after{ width:100%; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding-top:100px;
+    padding-bottom:64px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;
+    top:-20%; right:-12%;
+    width:60vw; height:60vw;
+    max-width:720px; max-height:720px;
+    background:radial-gradient(circle at center, var(--gold-dim), transparent 70%);
+    filter:blur(10px);
+    pointer-events:none;
+  }
+  .hero-watermark{
+    position:absolute;
+    right:clamp(-40px, -2vw, 20px);
+    bottom:clamp(-40px,-4vw,0px);
+    opacity:.05;
+    pointer-events:none;
+    width:min(46vw, 480px);
+  }
+  .hero-inner{
+    position:relative;
+    animation:rise .9s ease both;
+  }
+  @keyframes rise{
+    from{ opacity:0; transform:translateY(18px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  .hero .eyebrow{ margin-bottom:26px; }
+  h1.headline{
+    font-family:var(--serif);
+    font-weight:450;
+    font-size:clamp(42px, 8vw, 96px);
+    line-height:1.02;
+    letter-spacing:-.01em;
+    max-width:16ch;
+  }
+  h1.headline em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--gold);
+  }
+  .hero-sub{
+    margin-top:28px;
+    max-width:46ch;
+    color:var(--ink-muted);
+    font-size:clamp(15px,1.6vw,17px);
+    font-weight:300;
+  }
+  .hero-cta{
+    margin-top:44px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 26px;
+    font-size:13px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    border-radius:2px;
+    transition:all .3s ease;
+    cursor:pointer;
+    border:1px solid transparent;
+  }
+  .btn-primary{
+    background:var(--gold);
+    color:#171310;
+    font-weight:600;
+  }
+  .btn-primary:hover{
+    background:#dcb47e;
+    transform:translateY(-1px);
+  }
+  .btn-ghost{
+    border-color:var(--line);
+    color:var(--ink);
+  }
+  .btn-ghost:hover{
+    border-color:var(--gold);
+    color:var(--gold);
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:36px; left:var(--gutter);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+  .scroll-cue .line{
+    width:1px; height:34px;
+    background:linear-gradient(var(--gold), transparent);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:.3; }
+    50%{ opacity:1; }
+  }
+
+  /* ---------- section shell ---------- */
+  section{
+    padding-block:clamp(80px, 12vw, 140px);
+    border-top:1px solid var(--line);
+  }
+  .section-head{
+    margin-bottom:clamp(40px,6vw,72px);
+  }
+  .section-head h2{
+    font-family:var(--serif);
+    font-weight:450;
+    font-size:clamp(30px, 4.2vw, 52px);
+    margin-top:18px;
+    max-width:16ch;
+  }
+
+  /* ---------- about ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr .9fr;
+    gap:clamp(40px,6vw,90px);
+    align-items:start;
+  }
+  .about-copy p{
+    color:var(--ink-muted);
+    font-size:16px;
+    font-weight:300;
+    max-width:56ch;
+  }
+  .about-copy p + p{ margin-top:18px; }
+  .about-copy .lede{
+    font-family:var(--serif);
+    font-size:clamp(19px,2.2vw,24px);
+    color:var(--ink);
+    font-style:italic;
+    font-weight:400;
+    max-width:22ch;
+    margin-bottom:22px;
+  }
+
+  .facts{
+    border-top:1px solid var(--line);
+  }
+  .facts dl{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    padding-block:18px;
+    border-bottom:1px solid var(--line);
+    gap:6px;
+  }
+  .facts dt{
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+  .facts dd{
+    font-size:14.5px;
+    color:var(--ink);
+    text-align:right;
+  }
+
+  /* ---------- gallery ---------- */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    grid-auto-rows:190px;
+    gap:14px;
+  }
+  .plate{
+    position:relative;
+    border-radius:3px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    display:flex;
+    align-items:flex-end;
+    isolation:isolate;
+  }
+  .plate::after{
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55) 100%);
+    z-index:1;
+  }
+  .plate-cap{
+    position:relative;
+    z-index:2;
+    padding:16px 18px;
+    font-size:12px;
+    letter-spacing:.06em;
+    color:var(--ink);
+    display:flex;
+    justify-content:space-between;
+    width:100%;
+  }
+  .plate-cap span:last-child{ color:var(--ink-faint); }
+  .plate{ transition:transform .5s ease, filter .5s ease; }
+  .plate:hover{ transform:translateY(-4px); filter:saturate(1.15); }
+
+  .p1{ grid-column:span 2; grid-row:span 2; background:
+        radial-gradient(120% 90% at 20% 15%, #3a2e22 0%, transparent 55%),
+        linear-gradient(150deg, #b98a5c, #6b4a34 55%, #23180f); }
+  .p2{ background:linear-gradient(160deg, #7c8768, #3c4230); }
+  .p3{ background:linear-gradient(160deg, #a8674a, #4a2c1f); }
+  .p4{ grid-row:span 2; background:linear-gradient(200deg, #d9c19a, #8a6b45 60%, #2c2013); }
+  .p5{ background:linear-gradient(150deg, #8f7f6a, #2c2620); }
+  .p6{ grid-column:span 2; background:linear-gradient(120deg, #4a3c2e, #7c5c3b, #2c2013); }
+
+  /* ---------- contact ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:.85fr 1.15fr;
+    gap:clamp(40px,6vw,90px);
+  }
+  .contact-info p{
+    color:var(--ink-muted);
+    font-weight:300;
+    max-width:40ch;
+    margin-bottom:34px;
+  }
+  .contact-list{ display:flex; flex-direction:column; gap:14px; }
+  .contact-list li{
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px solid var(--line);
+    padding-bottom:12px;
+    font-size:14.5px;
+  }
+  .contact-list li span:first-child{ color:var(--ink-faint); text-transform:uppercase; font-size:11px; letter-spacing:.12em; padding-top:2px; }
+  .contact-list li a{ transition:color .25s ease; }
+  .contact-list li a:hover{ color:var(--gold); }
+
+  form{ display:flex; flex-direction:column; gap:22px; }
+  .field{ display:flex; flex-direction:column; gap:8px; }
+  .field label{
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+  .field input, .field textarea{
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--line);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15px;
+    padding-block:10px;
+    transition:border-color .25s ease;
+  }
+  .field input:focus, .field textarea:focus{
+    outline:none;
+    border-color:var(--gold);
+  }
+  .field textarea{ resize:vertical; min-height:90px; }
+  form .btn-primary{
+    align-self:flex-start;
+    margin-top:8px;
+    border:none;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding-block:32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  footer p{ font-size:12.5px; color:var(--ink-faint); }
+  footer .socials{ display:flex; gap:22px; font-size:12.5px; }
+  footer .socials a{ color:var(--ink-muted); transition:color .25s ease; }
+  footer .socials a:hover{ color:var(--gold); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .about-grid, .contact-grid{ grid-template-columns:1fr; }
+    .gallery-grid{ grid-template-columns:repeat(2,1fr); grid-auto-rows:170px; }
+    .p1{ grid-column:span 2; grid-row:span 2; }
+    .p4{ grid-row:span 1; }
+    .p6{ grid-column:span 2; }
+  }
+
+  @media (max-width:600px){
+    nav.links{ display:none; }
+    .logo{ font-size:17px; }
+    section{ padding-block:70px; }
+    .gallery-grid{ grid-template-columns:1fr; grid-auto-rows:220px; }
+    .p1, .p4, .p6{ grid-column:span 1; grid-row:span 1; }
+    .scroll-cue{ display:none; }
+    .facts dl{ grid-template-columns:1fr; gap:2px; }
+    .facts dd{ text-align:left; }
+  }
+
+  /* ---------- rossett.xo beauty edit ---------- */
+  :root{
+    --bg:#fff8f7;
+    --bg-alt:#fff1f2;
+    --surface:#ffffff;
+    --line:#ead7d8;
+    --ink:#3d2930;
+    --ink-muted:#806a70;
+    --ink-faint:#a58e94;
+    --gold:#b86b79;
+    --gold-dim:rgba(184,107,121,.14);
+    --clay:#c27c73;
+    --sage:#8c9a82;
+    --rose:#e9b7c0;
+    --cream:#fff4df;
+  }
+  body{background:var(--bg);color:var(--ink);}
+  header{background:rgba(255,248,247,.84);border-bottom-color:var(--line);}
+  .logo{color:var(--ink);}
+  nav.links a{color:var(--ink-muted);}
+  nav.links a:hover{color:var(--gold);}
+  .hero{background:
+    radial-gradient(circle at 82% 20%, rgba(235,183,193,.52), transparent 28%),
+    radial-gradient(circle at 15% 75%, rgba(245,213,180,.42), transparent 30%),
+    linear-gradient(135deg,#fff9f8 0%,#fff1f2 48%,#fff8ee 100%);}
+  .hero::before{background:radial-gradient(circle at center,rgba(219,143,158,.22),transparent 70%);}
+  .hero-watermark{color:var(--gold);}
+  h1.headline,h2,.about-copy .lede{color:var(--ink);}
+  h1.headline em{color:var(--gold);}
+  .btn-primary{background:var(--gold);color:#fff;}
+  .btn-primary:hover{background:#a95768;}
+  .btn-ghost{border-color:var(--line);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+  .eyebrow{color:var(--gold);}
+  .eyebrow::before{background:var(--gold);}
+  section{border-top-color:var(--line);}
+  .soft-section{background:var(--bg-alt);}
+  .hero-pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:34px;}
+  .hero-pills span,.category-chip,.product-tag{
+    border:1px solid rgba(184,107,121,.22);
+    background:rgba(255,255,255,.7);
+    color:#80525c;
+    border-radius:999px;
+  }
+  .hero-pills span{padding:7px 13px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;}
+  .small-note{font-size:12px!important;color:var(--ink-faint)!important;margin-top:24px;}
+  .shop-head{display:grid;grid-template-columns:1fr .75fr;gap:40px;align-items:end;}
+  .shop-intro{color:var(--ink-muted);max-width:40ch;font-size:14px;}
+  .category-row{display:flex;gap:10px;flex-wrap:wrap;margin:-20px 0 38px;}
+  .category-chip{padding:9px 14px;font-size:11px;text-transform:uppercase;letter-spacing:.1em;transition:.25s;}
+  .category-chip:hover{background:#fff;color:var(--gold);border-color:var(--gold);}
+  .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .product-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 10px 30px rgba(99,57,64,.06);transition:transform .35s ease,box-shadow .35s ease;}
+  .product-card:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(99,57,64,.12);}
+  .product-image{position:relative;aspect-ratio:4/5;overflow:hidden;background:#f5e4e6;}
+  .product-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .product-card:hover .product-image img{transform:scale(1.035);}
+  .product-tag{position:absolute;top:12px;left:12px;padding:6px 9px;font-size:9px;text-transform:uppercase;letter-spacing:.1em;}
+  .product-info{padding:18px;}
+  .product-category{font-size:9px;letter-spacing:.16em;color:var(--gold);font-weight:600;margin-bottom:7px;}
+  .product-info h3{font-family:var(--serif);font-size:21px;font-weight:450;margin-bottom:7px;}
+  .product-info p:not(.product-category){font-size:12.5px;color:var(--ink-muted);line-height:1.55;min-height:39px;}
+  .product-link{display:inline-flex;margin-top:15px;color:var(--gold);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;}
+  .product-link:hover{text-decoration:underline;}
+  .affiliate-note{display:flex;gap:12px;align-items:center;margin-top:35px;padding:14px 16px;border:1px dashed #dfc3c7;border-radius:6px;background:#fffafa;color:var(--ink-faint);font-size:11px;}
+  .affiliate-note span{font-size:19px;color:var(--gold);}
+  .affiliate-note p{margin:0;}
+  footer{border-top-color:var(--line);}
+  footer p,footer .socials a{color:var(--ink-faint);}
+  footer .socials a:hover{color:var(--gold);}
+  @media(max-width:1000px){.product-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:700px){.shop-head{grid-template-columns:1fr;gap:18px}.product-grid{grid-template-columns:1fr 1fr}.product-info h3{font-size:18px;}.product-info{padding:14px;}}
+  @media(max-width:500px){.product-grid{grid-template-columns:1fr}.product-image{aspect-ratio:1/1.12}.category-row{margin-top:-5px;}}
+
+
+#rxEditorBtn{position:fixed;right:20px;bottom:20px;z-index:9998;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:11px 16px;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 10px 30px rgba(99,57,64,.14);cursor:pointer}
+#rxEditor{position:fixed;inset:0;z-index:99999;background:rgba(35,20,25,.48);backdrop-filter:blur(5px);display:none;padding:18px;overflow:auto}
+#rxEditor.open{display:block}
+.rx-panel{max-width:900px;margin:20px auto;background:#fff8f7;border:1px solid #ead7d8;border-radius:14px;box-shadow:0 25px 80px rgba(50,20,30,.25);overflow:hidden}
+.rx-head{padding:18px 20px;border-bottom:1px solid #ead7d8;display:flex;align-items:center;justify-content:space-between}
+.rx-head h3{margin:0;font:450 26px var(--serif);color:#3d2930}.rx-close{border:0;background:transparent;font-size:25px;cursor:pointer;color:#806a70}
+.rx-tabs{display:flex;gap:7px;padding:12px 18px;border-bottom:1px solid #ead7d8;overflow:auto}
+.rx-tab{border:1px solid #ead7d8;background:#fff;border-radius:999px;padding:8px 12px;font:600 10px var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.rx-tab.active{background:#b86b79;color:#fff;border-color:#b86b79}
+.rx-page{display:none;padding:20px}.rx-page.active{display:block}
+.rx-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.rx-field{display:flex;flex-direction:column;gap:6px}.rx-field.full{grid-column:1/-1}
+.rx-field label{font:600 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#a58e94}
+.rx-field input,.rx-field textarea,.rx-field select{box-sizing:border-box;width:100%;border:1px solid #ead7d8;border-radius:7px;background:#fff;color:#3d2930;padding:10px 11px;font:14px var(--sans)}
+.rx-field textarea{min-height:90px;resize:vertical}
+.rx-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.rx-btn{border:1px solid #ead7d8;border-radius:7px;background:#fff;padding:10px 14px;font:600 10px var(--sans);letter-spacing:.07em;text-transform:uppercase;cursor:pointer;color:#3d2930}
+.rx-btn.primary{background:#b86b79;color:#fff;border-color:#b86b79}
+.rx-help{font:12px var(--sans);line-height:1.55;color:#806a70;margin:0 0 15px}
+.rx-list{margin-top:18px;border-top:1px solid #ead7d8}.rx-row{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #ead7d8}
+.rx-thumb{width:48px;height:58px;object-fit:cover;border-radius:5px;background:#f5e4e6;flex:none}
+.rx-name{flex:1;min-width:0}.rx-name strong{display:block;font:450 17px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rx-name small{font-size:10px;color:#a58e94;text-transform:uppercase;letter-spacing:.08em}
+.rx-row button{border:1px solid #ead7d8;background:#fff;border-radius:6px;padding:7px 9px;cursor:pointer}
+.rx-note{padding:12px;border-radius:7px;background:#f7e9e9;color:#806a70;font:12px var(--sans);line-height:1.5}
+@media(max-width:650px){.rx-grid{grid-template-columns:1fr}.rx-field.full{grid-column:auto}.rx-panel{margin:4px auto}.rx-page{padding:15px}}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo">rossett<em>.xo</em></a>
+    <nav class="links">
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+
+<main id="top">
+
+  <section class="hero beauty-hero" style="border-top:none;">
+    <div class="hero-glow"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">rossett.xo — The Beauty Edit</p>
+      <h1 class="headline">Your little corner of <em>beauty.</em></h1>
+      <p class="hero-sub">Curated beauty, self-care, haircare and makeup finds worth adding to your routine — pretty things, practical things, and little upgrades that make you feel good.</p>
+      <div class="hero-cta">
+        <a href="#shop" class="btn btn-primary">Shop the edit</a>
+        <a href="#about" class="btn btn-ghost">Meet rossett.xo</a>
+      </div>
+      <div class="hero-pills">
+        <span>Beauty</span><span>Self-care</span><span>Hair</span><span>Makeup</span>
+      </div>
+    </div>
+    <div class="scroll-cue"><span class="line"></span> Scroll</div>
+  </section>
+
+  <section id="about" class="soft-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">About</p>
+        <h2>A beauty edit made for your everyday.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p class="lede">"The best beauty finds are the ones you actually want to use."</p>
+          <p>Welcome to rossett.xo — a curated space for women who love beauty, self-care and discovering products that make everyday routines feel a little more special.</p>
+          <p>From makeup and haircare to skincare, body care and feel-good essentials, this is where I collect the products I think are worth a look.</p>
+          <p class="small-note">Some links on this site may be Amazon Associate links. If you shop through them, I may earn a small commission at no extra cost to you.</p>
+        </div>
+        <div class="facts">
+          <dl><dt>Beauty</dt><dd>Makeup · Skincare</dd></dl>
+          <dl><dt>Self-care</dt><dd>Body · Wellness</dd></dl>
+          <dl><dt>Hair</dt><dd>Care · Styling</dd></dl>
+          <dl><dt>Style</dt><dd>Pretty · Practical · Curated</dd></dl>
+          <dl><dt>Find us</dt><dd>Pinterest · Instagram</dd></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop">
+    <div class="wrap">
+      <div class="section-head shop-head">
+        <div>
+          <p class="eyebrow">The Beauty Edit</p>
+          <h2>Things you'll want to add to your cart.</h2>
+        </div>
+        <p class="shop-intro">Add as many products as you like. Each card can have its own image, category, description and Amazon affiliate link.</p>
+      </div>
+
+      <div class="category-row">
+        <a href="#products" class="category-chip">All beauty</a>
+        <a href="#products" class="category-chip">Makeup</a>
+        <a href="#products" class="category-chip">Skincare</a>
+        <a href="#products" class="category-chip">Haircare</a>
+        <a href="#products" class="category-chip">Self-care</a>
+      </div>
+
+      <div class="product-grid" id="products">
+
+        <!-- PRODUCT TEMPLATE: copy this entire article to add another product.
+             1. Replace the image URL.
+             2. Replace the category, name and description.
+             3. Replace the Amazon link.
+             You can add unlimited product cards. -->
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="https://placehold.co/800x1000/f3d7dc/7d4d59?text=YOUR+PRODUCT+PHOTO" alt="Product photo">
+            <span class="product-tag">Beauty pick</span>
+          </div>
+          <div class="product-info">
+            <p class="product-category">MAKEUP</p>
+            <h3>Your Product Name</h3>
+            <p>Add a short, tempting description of why this product is worth checking out.</p>
+            <a class="product-link" href="YOUR-AMAZON-AFFILIATE-LINK" target="_blank" rel="nofollow sponsored noopener">Shop on Amazon ↗</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="https://placehold.co/800x1000/ead8ce/76574d?text=YOUR+PRODUCT+PHOTO" alt="Product photo">
+            <span class="product-tag">Self-care</span>
+          </div>
+          <div class="product-info">
+            <p class="product-category">SELF-CARE</p>
+            <h3>Your Product Name</h3>
+            <p>Add a short, tempting description of why this product is worth checking out.</p>
+            <a class="product-link" href="YOUR-AMAZON-AFFILIATE-LINK" target="_blank" rel="nofollow sponsored noopener">Shop on Amazon ↗</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="https://placehold.co/800x1000/e8dce8/67546b?text=YOUR+PRODUCT+PHOTO" alt="Product photo">
+            <span class="product-tag">Hair edit</span>
+          </div>
+          <div class="product-info">
+            <p class="product-category">HAIRCARE</p>
+            <h3>Your Product Name</h3>
+            <p>Add a short, tempting description of why this product is worth checking out.</p>
+            <a class="product-link" href="YOUR-AMAZON-AFFILIATE-LINK" target="_blank" rel="nofollow sponsored noopener">Shop on Amazon ↗</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="https://placehold.co/800x1000/f0d4d1/704d4a?text=YOUR+PRODUCT+PHOTO" alt="Product photo">
+            <span class="product-tag">Glow pick</span>
+          </div>
+          <div class="product-info">
+            <p class="product-category">SKINCARE</p>
+            <h3>Your Product Name</h3>
+            <p>Add a short, tempting description of why this product is worth checking out.</p>
+            <a class="product-link" href="YOUR-AMAZON-AFFILIATE-LINK" target="_blank" rel="nofollow sponsored noopener">Shop on Amazon ↗</a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="affiliate-note">
+        <span>♡</span>
+        <p>As an Amazon Associate I earn from qualifying purchases. Product availability and prices may change on Amazon.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="soft-section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Contact</p>
+        <h2>Let's talk beauty.</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p>Have a product suggestion, collaboration idea, or just want to say hi? I'd love to hear from you.</p>
+          <ul class="contact-list">
+            <li><span>Email</span><a href="mailto:hello@rossett.xo">hello@rossett.xo</a></li>
+            <li><span>Instagram</span><a href="#" aria-label="Instagram">@rossett.xo</a></li>
+            <li><span>Pinterest</span><a href="#" aria-label="Pinterest">rossett.xo</a></li>
+          </ul>
+        </div>
+        <form action="mailto:hello@rossett.xo" method="post" enctype="text/plain">
+          <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Your name" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div>
+          <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Tell me what's on your mind…" required></textarea></div>
+          <button type="submit" class="btn btn-primary">Send message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; width:100%;">
+    <p>© 2026 rossett.xo — The Beauty Edit.</p>
+    <div class="socials"><a href="#" aria-label="Instagram">Instagram</a><a href="#" aria-label="Pinterest">Pinterest</a><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+
+<button id="rxEditorBtn" type="button">✦ Edit Website</button>
+<div id="rxEditor" aria-hidden="true">
+  <div class="rx-panel">
+    <div class="rx-head"><h3>rossett.xo — Edit Everything</h3><button class="rx-close" id="rxClose" type="button">×</button></div>
+    <div class="rx-tabs">
+      <button class="rx-tab active" data-tab="products">Products</button>
+      <button class="rx-tab" data-tab="details">Instagram & Contact</button>
+      <button class="rx-tab" data-tab="about">About</button>
+    </div>
+
+    <div class="rx-page active" id="rx-products">
+      <p class="rx-help">Add, edit or delete products here. You don't need to touch the HTML.</p>
+      <form id="rxProductForm">
+        <input type="hidden" id="rxProductIndex">
+        <div class="rx-grid">
+          <div class="rx-field"><label>Product name</label><input id="rxPName" required></div>
+          <div class="rx-field"><label>Category</label><select id="rxPCat"><option>MAKEUP</option><option>SKINCARE</option><option>HAIRCARE</option><option>SELF-CARE</option><option>BEAUTY</option></select></div>
+          <div class="rx-field full"><label>Description</label><textarea id="rxPDesc" required></textarea></div>
+          <div class="rx-field"><label>Amazon affiliate link</label><input id="rxPLink" type="url" required></div>
+          <div class="rx-field"><label>Product tag</label><input id="rxPTag"></div>
+          <div class="rx-field"><label>Product image URL</label><input id="rxPImage" type="url"></div>
+          <div class="rx-field"><label>Or upload image</label><input id="rxPFile" type="file" accept="image/*"></div>
+        </div>
+        <div class="rx-actions"><button class="rx-btn primary" type="submit" id="rxPSave">Add Product</button><button class="rx-btn" type="button" id="rxPCancel" style="display:none">Cancel</button></div>
+      </form>
+      <div class="rx-list" id="rxProductList"></div>
+    </div>
+
+    <div class="rx-page" id="rx-details">
+      <p class="rx-help">Change your email, Instagram and Pinterest.</p>
+      <div class="rx-grid">
+        <div class="rx-field"><label>Email</label><input id="rxEmail" type="email"></div>
+        <div class="rx-field"><label>Instagram name</label><input id="rxInstagram"></div>
+        <div class="rx-field"><label>Instagram URL</label><input id="rxInstagramUrl" type="url"></div>
+        <div class="rx-field"><label>Pinterest name</label><input id="rxPinterest"></div>
+        <div class="rx-field"><label>Pinterest URL</label><input id="rxPinterestUrl" type="url"></div>
+      </div>
+      <div class="rx-actions"><button class="rx-btn primary" id="rxSaveDetails" type="button">Save Details</button></div>
+    </div>
+
+    <div class="rx-page" id="rx-about">
+      <p class="rx-help">Change your About section text.</p>
+      <div class="rx-grid">
+        <div class="rx-field full"><label>About heading</label><input id="rxAboutTitle"></div>
+        <div class="rx-field full"><label>About text</label><textarea id="rxAboutText"></textarea></div>
+      </div>
+      <div class="rx-actions"><button class="rx-btn primary" id="rxSaveAbout" type="button">Save About</button></div>
+    </div>
+
+    <div style="padding:18px 20px;border-top:1px solid #ead7d8">
+      <div class="rx-note"><b>Important:</b> changes save on this computer. When finished, click Download Updated Website, then upload the downloaded <b>index.html</b> to GitHub Pages.</div>
+      <div class="rx-actions"><button class="rx-btn primary" id="rxDownload" type="button">⬇ Download Updated Website</button></div>
+      <div id="rxMsg" class="rx-help" style="margin-top:10px"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var STORAGE = 'rossett_xo_editor_final_v2';
+  var editor = document.getElementById('rxEditor');
+  var productsGrid = document.getElementById('products');
+  var products = [];
+
+  function $(id){ return document.getElementById(id); }
+  function say(text){ $('rxMsg').textContent = text || ''; }
+  function esc(s){ return String(s || '').replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]); }); }
+
+  function defaults(){
+    var cards = productsGrid ? productsGrid.querySelectorAll('.product-card') : [];
+    var list = [];
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i];
+      list.push({
+        name:(c.querySelector('h3')||{}).textContent || 'Product',
+        category:(c.querySelector('.product-category')||{}).textContent || 'BEAUTY',
+        description:(c.querySelector('.product-info p:not(.product-category)')||{}).textContent || '',
+        link:(c.querySelector('.product-link')||{}).getAttribute ? c.querySelector('.product-link').getAttribute('href') : '#',
+        image:(c.querySelector('.product-image img')||{}).getAttribute ? c.querySelector('.product-image img').getAttribute('src') : '',
+        tag:(c.querySelector('.product-tag')||{}).textContent || 'Beauty pick'
+      });
+    }
+    return {
+      products:list,
+      details:{
+        email:(document.querySelector('a[href^="mailto:"]')||{}).textContent || '',
+        instagram:(document.querySelector('a[aria-label="Instagram"]')||{}).textContent || '',
+        instagramUrl:(document.querySelector('a[aria-label="Instagram"]')||{}).getAttribute ? document.querySelector('a[aria-label="Instagram"]').getAttribute('href') : '#',
+        pinterest:(document.querySelector('a[aria-label="Pinterest"]')||{}).textContent || '',
+        pinterestUrl:(document.querySelector('a[aria-label="Pinterest"]')||{}).getAttribute ? document.querySelector('a[aria-label="Pinterest"]').getAttribute('href') : '#'
+      },
+      about:{
+        title:(document.querySelector('.about-copy h2')||{}).textContent || '',
+        text:(document.querySelector('.about-copy .lede')||{}).textContent || ''
+      }
+    };
+  }
+
+  function state(){
+    try{
+      var s=localStorage.getItem(STORAGE);
+      return s ? JSON.parse(s) : defaults();
+    }catch(e){ return defaults(); }
+  }
+
+  function saveState(s){
+    localStorage.setItem(STORAGE, JSON.stringify(s));
+  }
+
+  function apply(s){
+    products=s.products || [];
+    renderProducts();
+    var d=s.details||{}, a=s.about||{};
+    $('rxEmail').value=d.email||'';
+    $('rxInstagram').value=d.instagram||'';
+    $('rxInstagramUrl').value=d.instagramUrl||'';
+    $('rxPinterest').value=d.pinterest||'';
+    $('rxPinterestUrl').value=d.pinterestUrl||'';
+    $('rxAboutTitle').value=a.title||'';
+    $('rxAboutText').value=a.text||'';
+    renderDetails(d,a);
+  }
+
+  function renderProducts(){
+    if(!productsGrid) return;
+    productsGrid.innerHTML='';
+    for(var i=0;i<products.length;i++){
+      var p=products[i];
+      var card=document.createElement('article');
+      card.className='product-card';
+      card.innerHTML='<div class="product-image"><img src="'+esc(p.image)+'" alt="'+esc(p.name)+'"><span class="product-tag">'+esc(p.tag || 'Beauty pick')+'</span></div><div class="product-info"><p class="product-category">'+esc(p.category)+'</p><h3>'+esc(p.name)+'</h3><p>'+esc(p.description)+'</p><a class="product-link" href="'+esc(p.link || '#')+'" target="_blank" rel="nofollow sponsored noopener">Shop on Amazon ↗</a></div>';
+      productsGrid.appendChild(card);
+    }
+    renderManagerList();
+  }
+
+  function renderManagerList(){
+    var box=$('rxProductList'); box.innerHTML='';
+    for(var i=0;i<products.length;i++){
+      var p=products[i];
+      var row=document.createElement('div'); row.className='rx-row';
+      row.innerHTML='<img class="rx-thumb" src="'+esc(p.image)+'" alt=""><div class="rx-name"><strong>'+esc(p.name)+'</strong><small>'+esc(p.category)+'</small></div><button type="button" data-edit="'+i+'">Edit</button><button type="button" data-del="'+i+'">Delete</button>';
+      box.appendChild(row);
+    }
+  }
+
+  function renderDetails(d,a){
+    var mail=document.querySelectorAll('a[href^="mailto:"]');
+    for(var i=0;i<mail.length;i++){ mail[i].href=d.email ? 'mailto:'+d.email : '#'; mail[i].textContent=d.email || 'hello@example.com'; }
+    var ig=document.querySelectorAll('a[aria-label="Instagram"]');
+    for(var j=0;j<ig.length;j++){ ig[j].href=d.instagramUrl || '#'; ig[j].textContent=d.instagram || '@rossett.xo'; }
+    var pin=document.querySelectorAll('a[aria-label="Pinterest"]');
+    for(var k=0;k<pin.length;k++){ pin[k].href=d.pinterestUrl || '#'; pin[k].textContent=d.pinterest || 'rossett.xo'; }
+    var ah=document.querySelector('.about-copy h2'), at=document.querySelector('.about-copy .lede');
+    if(ah) ah.textContent=a.title || '';
+    if(at) at.textContent=a.text || '';
+  }
+
+  function fillForm(index){
+    var p=products[index];
+    $('rxProductIndex').value=index;
+    $('rxPName').value=p.name || '';
+    $('rxPCat').value=p.category || 'BEAUTY';
+    $('rxPDesc').value=p.description || '';
+    $('rxPLink').value=p.link || '';
+    $('rxPTag').value=p.tag || '';
+    $('rxPImage').value=p.image && p.image.indexOf('data:')===0 ? '' : (p.image || '');
+    $('rxPSave').textContent='Save Changes';
+    $('rxPCancel').style.display='inline-block';
+  }
+
+  document.getElementById('rxEditorBtn').addEventListener('click', function(){
+    editor.classList.add('open');
+    editor.setAttribute('aria-hidden','false');
+    apply(state());
+  });
+  document.getElementById('rxClose').addEventListener('click', function(){
+    editor.classList.remove('open');
+    editor.setAttribute('aria-hidden','true');
+  });
+
+  var tabs=document.querySelectorAll('.rx-tab');
+  for(var t=0;t<tabs.length;t++){
+    tabs[t].addEventListener('click', function(){
+      var allTabs=document.querySelectorAll('.rx-tab'), pages=document.querySelectorAll('.rx-page');
+      for(var i=0;i<allTabs.length;i++) allTabs[i].classList.remove('active');
+      for(var j=0;j<pages.length;j++) pages[j].classList.remove('active');
+      this.classList.add('active');
+      document.getElementById('rx-'+this.getAttribute('data-tab')).classList.add('active');
+    });
+  }
+
+  document.getElementById('rxProductForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var finish=function(image){
+      var p={
+        name:$('rxPName').value.trim(),
+        category:$('rxPCat').value,
+        description:$('rxPDesc').value.trim(),
+        link:$('rxPLink').value.trim(),
+        tag:$('rxPTag').value.trim() || 'Beauty pick',
+        image:image || $('rxPImage').value.trim() || 'https://placehold.co/800x1000/f3d7dc/7d4d59?text=PRODUCT'
+      };
+      var idx=$('rxProductIndex').value;
+      if(idx==='') products.push(p); else products[parseInt(idx,10)]=p;
+      var s=state(); s.products=products; saveState(s); renderProducts();
+      document.getElementById('rxProductForm').reset(); $('rxProductIndex').value=''; $('rxPSave').textContent='Add Product'; $('rxPCancel').style.display='none'; say('Product saved ✨');
+    };
+    var f=$('rxPFile').files[0];
+    if(f){
+      var reader=new FileReader();
+      reader.onload=function(){ finish(reader.result); };
+      reader.readAsDataURL(f);
+    }else finish();
+  });
+
+  document.getElementById('rxPCancel').addEventListener('click', function(){
+    document.getElementById('rxProductForm').reset();
+    $('rxProductIndex').value=''; $('rxPSave').textContent='Add Product'; $('rxPCancel').style.display='none';
+  });
+
+  document.getElementById('rxProductList').addEventListener('click', function(e){
+    if(e.target.getAttribute('data-edit')!==null){ fillForm(parseInt(e.target.getAttribute('data-edit'),10)); return; }
+    if(e.target.getAttribute('data-del')!==null){
+      if(confirm('Delete this product?')){
+        products.splice(parseInt(e.target.getAttribute('data-del'),10),1);
+        var s=state(); s.products=products; saveState(s); renderProducts(); say('Product deleted.');
+      }
+    }
+  });
+
+  document.getElementById('rxSaveDetails').addEventListener('click', function(){
+    var s=state();
+    s.details={
+      email:$('rxEmail').value.trim(),
+      instagram:$('rxInstagram').value.trim(),
+      instagramUrl:$('rxInstagramUrl').value.trim(),
+      pinterest:$('rxPinterest').value.trim(),
+      pinterestUrl:$('rxPinterestUrl').value.trim()
+    };
+    saveState(s); renderDetails(s.details,s.about||{}); say('Contact details saved ✨');
+  });
+
+  document.getElementById('rxSaveAbout').addEventListener('click', function(){
+    var s=state(); s.about={title:$('rxAboutTitle').value.trim(), text:$('rxAboutText').value.trim()};
+    saveState(s); renderDetails(s.details||{},s.about); say('About section saved ✨');
+  });
+
+  document.getElementById('rxDownload').addEventListener('click', function(){
+    var s=state(); saveState(s); renderProducts(); renderDetails(s.details||{},s.about||{});
+    var clone=document.documentElement.cloneNode(true);
+    var blob=new Blob(['<!doctype html>\n'+clone.outerHTML], {type:'text/html'});
+    var link=document.createElement('a');
+    link.href=URL.createObjectURL(blob);
+    link.download='index.html';
+    link.click();
+    setTimeout(function(){ URL.revokeObjectURL(link.href); }, 1000);
+    say('Downloaded index.html. Upload it to GitHub Pages to publish your changes ✨');
+  });
+})();
+</script>
+
+</body>
+</html>
